@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📚 Jadwal PR Sekolah</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-icon">📚</span>
+      <div>
+        <h1>Jadwal PR Sekolah</h1>
+        <p>Catat, kelola, dan pantau PR kamu dengan mudah</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- FORM INPUT PR -->
+    <section class="card" id="section-form">
+      <h2 class="section-title">✏️ Input PR Baru</h2>
+
+      <form id="prForm" novalidate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="namaSiswa">Nama Siswa <span class="required">*</span></label>
+            <input type="text" id="namaSiswa" placeholder="Contoh: Budi Santoso" />
+            <span class="error-msg" id="err-namaSiswa"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="mataPelajaran">Mata Pelajaran <span class="required">*</span></label>
+            <select id="mataPelajaran">
+              <option value="">-- Pilih Mata Pelajaran --</option>
+              <option>Matematika</option>
+              <option>Bahasa Indonesia</option>
+              <option>Bahasa Inggris</option>
+              <option>IPA</option>
+              <option>IPS</option>
+              <option>Fisika</option>
+              <option>Kimia</option>
+              <option>Biologi</option>
+              <option>Sejarah</option>
+              <option>Geografi</option>
+              <option>Ekonomi</option>
+              <option>Seni Budaya</option>
+              <option>Pendidikan Jasmani</option>
+              <option>TIK / Informatika</option>
+              <option>PKN</option>
+              <option>Agama</option>
+            </select>
+            <span class="error-msg" id="err-mataPelajaran"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="judulPR">Judul PR <span class="required">*</span></label>
+          <input type="text" id="judulPR" placeholder="Contoh: Latihan Soal Bab 3 Persamaan Linear" />
+          <span class="error-msg" id="err-judulPR"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="guru">Nama Guru <span class="optional">(opsional)</span></label>
+          <input type="text" id="guru" placeholder="Contoh: Pak Ahmad" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tanggalDiberikan">Tanggal Diberikan <span class="required">*</span></label>
+            <input type="date" id="tanggalDiberikan" />
+            <span class="error-msg" id="err-tanggalDiberikan"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="deadline">Deadline <span class="required">*</span></label>
+            <input type="date" id="deadline" />
+            <span class="error-msg" id="err-deadline"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status <span class="required">*</span></label>
+          <select id="status">
+            <option value="">-- Pilih Status --</option>
+            <option value="Belum">Belum</option>
+            <option value="Proses">Proses</option>
+            <option value="Selesai">Selesai</option>
+          </select>
+          <span class="error-msg" id="err-status"></span>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btnSubmit">
+          <span id="btnText">💾 Simpan PR</span>
+          <span id="btnLoader" class="loader hidden"></span>
+        </button>
+
+      </form>
+
+      <!-- ALERT -->
+      <div id="alertBox" class="alert hidden"></div>
+    </section>
+
+    <!-- FILTER & DAFTAR PR -->
+    <section class="card" id="section-list">
+      <div class="list-header">
+        <h2 class="section-title">📋 Daftar PR</h2>
+        <div class="list-controls">
+          <select id="filterMapel" class="filter-select">
+            <option value="">Semua Mapel</option>
+            <option>Matematika</option>
+            <option>Bahasa Indonesia</option>
+            <option>Bahasa Inggris</option>
+            <option>IPA</option>
+            <option>IPS</option>
+            <option>Fisika</option>
+            <option>Kimia</option>
+            <option>Biologi</option>
+            <option>Sejarah</option>
+            <option>Geografi</option>
+            <option>Ekonomi</option>
+            <option>Seni Budaya</option>
+            <option>Pendidikan Jasmani</option>
+            <option>TIK / Informatika</option>
+            <option>PKN</option>
+            <option>Agama</option>
+          </select>
+          <button class="btn-refresh" id="btnRefresh" title="Refresh data">🔄</button>
+        </div>
+      </div>
+
+      <!-- LEGEND STATUS -->
+      <div class="legend">
+        <span class="badge badge-belum">Belum</span>
+        <span class="badge badge-proses">Proses</span>
+        <span class="badge badge-selesai">Selesai</span>
+        <span class="badge badge-urgent">⚠ Deadline Dekat</span>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-wrapper">
+        <table id="prTable">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Siswa</th>
+              <th>Mata Pelajaran</th>
+              <th>Judul PR</th>
+              <th>Guru</th>
+              <th>Tgl Diberikan</th>
+              <th>Deadline</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="prTableBody">
+            <tr>
+              <td colspan="8" class="empty-state">
+                <div class="empty-icon">📭</div>
+                <p>Belum ada data PR. Tambahkan PR pertama kamu!</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="table-info" id="tableInfo"></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>📚 Jadwal PR Sekolah &mdash; Dibuat dengan ❤️ untuk siswa Indonesia</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
